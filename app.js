@@ -86,7 +86,10 @@ function render(){
  const scope=$("region").value;
  for (const button of $("rail").querySelectorAll("button")) button.setAttribute("aria-pressed",button.dataset.mode===mode);
  const base=series("approved",scope), next=series(mode,scope);
- const a=sum(base),b=sum(next),ap=p(a),bp=p(b);
+ const w=Number($("week").value)-1,wp=p(base[w]),wn=p(next[w]);
+ const windowKey=$("report-window").value;
+ const [lo,hi]=windowKey==="early"?[0,8]:windowKey==="late"?[8,16]:windowKey==="selected"?[w,w+1]:[0,16];
+ const a=sum(base.slice(lo,hi)),b=sum(next.slice(lo,hi)),ap=p(a),bp=p(b);
  const delta=ap===null||bp===null ? null : bp-ap;
  $("gold-rate").textContent=pct(ap);$("new-rate").textContent=pct(bp);
  $("gold-count").textContent=fmt.format(a[0])+" / "+fmt.format(a[1])+" order units";
@@ -95,7 +98,9 @@ function render(){
  $("decision").textContent=mode==="approved"?"PASS · control":"BLOCK · contract";
  $("decision").parentElement.dataset.state=mode==="approved"?"pass":"block";
  $("verdict").textContent=(delta===null?"":signed(delta)+" pp. ")+meta[mode][2];
- const w=Number($("week").value)-1,wp=p(base[w]),wn=p(next[w]);
+ const material=$("review-threshold").valueAsNumber;
+ const summary=hi-lo===1?"Week "+(lo+1):"Weeks "+(lo+1)+"–"+hi;
+ $("materiality").textContent=summary+" · "+(!Number.isFinite(material)||material<0||material>100?"Enter a threshold from 0 to 100 percentage points.":delta===null?"No comparable observations in this window.":Math.abs(delta)>material?"Prioritize review: absolute KPI difference exceeds the selected threshold.":"Below the selected review threshold. This does not clear contract violations.");
  $("week-val").textContent="W"+(w+1);
  $("week-result").textContent=pct(wp)+" approved · "+pct(wn)+" selected"+(wp===null||wn===null?"":" · "+signed(wn-wp)+" pp");
  renderChart(base,next,w);
@@ -110,5 +115,7 @@ for (const [k,[code,name]] of Object.entries(meta)){
  button.addEventListener("click",()=>{mode=k;render()});$("rail").append(button);
 }
 $("region").addEventListener("change",render);$("week").addEventListener("input",render);
+$("report-window").addEventListener("change",render);$("review-threshold").addEventListener("input",render);
+$("restore-build").addEventListener("click",()=>{mode="candidate";$("region").value="all";$("week").value="16";$("report-window").value="all";$("review-threshold").value="2";render();});
 $("record-count").textContent=fmt.format(Object.values(data.sources).reduce((a,b)=>a+b,0));
 render();

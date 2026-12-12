@@ -60,3 +60,7 @@ Open http://localhost:8000 or open index.html directly. The generated snapshot.j
 4. **Release QA:** require signed exception handling for unknown or missing source evidence and explicit versioning of intentional definition changes. Passing the control fixture is not a live-deployment approval.
 
 **Skills demonstrated:** business rules and acceptance criteria, SQL joins and grain, data governance, point-in-time reporting, Python test automation, root-cause communication, and front-end BI presentation. This independent synthetic exercise makes no claim of measured employer savings or production results.
+
+### Interactive reporting window and review threshold
+
+Combine the release candidate, region, reporting window, inspected week and review threshold. The release strip compares numerator and denominator over the selected weeks. The trend still shows all 16 weeks for context; the order evidence is a representative changed order for the selected region and build, not a sample randomly drawn from the selected week. The threshold prioritizes review but never turns a known contract violation into a pass. Reset restores the original comparison.

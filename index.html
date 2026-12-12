@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Retail Metric Contract Gate — Release Review</title><meta name="description" content="An interactive synthetic retail fulfillment case study: trace a KPI back to its release contract."><link rel="stylesheet" href="style.css?v=identity"></head>
+<title>Retail Metric Contract Gate — Release Review</title><meta name="description" content="An interactive synthetic retail fulfillment case study: trace a KPI back to its release contract."><link rel="stylesheet" href="style.css?v=score-scope"></head>
 <body>
 <a class="skip" href="#review">Skip to release review</a>
 <header class="top shell"><span class="brand"><b>■</b> Release Engineering / Retail Analytics</span><span class="tag">CASE FILE 041 · SYNTHETIC</span></header>
@@ -9,7 +9,7 @@
 <div class="release-panel"><section class="hero"><div><div class="kicker"><span></span> Analytics assurance · Business acceptance testing</div><h1>Retail Metric Contract Gate</h1><p class="lede">The KPI went up. Did stores get faster, or did the release change what the KPI counts?</p><a class="jump" href="#review">Inspect the release ↓</a></div><aside class="manifest" aria-label="Release manifest"><span class="label">RELEASE MANIFEST</span><b id="record-count">515,582</b><span>Synthetic source records</span><dl><div><dt>Business KPI</dt><dd>On-time pickup</dd></div><div><dt>Systems</dt><dd>OMS × POS</dd></div><div><dt>Footprint</dt><dd>120 stores · 16 weeks</dd></div></dl></aside></section>
 <section class="board" id="review">
 <div class="section-head"><div><span class="label">01 / BRANCH SWITCH</span><h2>Put a build on the track.</h2></div><label class="region">Scope<select id="region"><option value="all">All regions</option><option value="0">North</option><option value="1">East</option><option value="2">South</option><option value="3">West</option></select></label></div>
-<div class="rail" id="rail" aria-label="Choose a candidate build"></div>
+<fieldset class="case-knobs"><legend>Score and triage</legend><div class="knob-row"><label>Reporting window<select id="report-window"><option value="all">All 16 weeks</option><option value="early">Weeks 1–8</option><option value="late">Weeks 9–16</option><option value="selected">Inspected week only</option></select></label><label>Review threshold (percentage points)<input id="review-threshold" type="number" min="0" max="100" step="0.1" value="2"></label><button id="restore-build" type="button">Reset controls</button></div><p id="materiality" aria-live="polite"></p></fieldset><div class="rail" id="rail" aria-label="Choose a candidate build"></div>
 <div class="result"><div class="metric"><span>Approved contract</span><strong id="gold-rate"></strong><small id="gold-count"></small></div><div class="metric"><span id="build-name">Build under review</span><strong id="new-rate"></strong><small id="new-count"></small></div><div class="gate" aria-live="polite"><span>RELEASE DECISION</span><strong id="decision"></strong><p id="verdict"></p></div></div>
 </section></div>
 <div class="sheets">
@@ -19,4 +19,4 @@
 <section class="procedure" id="methodology"><div><span class="label">04 / DEFINITION OF DONE</span><h2>Fix the spec, not the score.</h2><p>Restore one eligible order per denominator unit. Prove late arrivals cannot rewrite a frozen week. Resubmit against an immutable fixture set and a store-level diff.</p></div><ol><li><b>Data engineering</b><span>Materialize the first known handover per order before any fact join.</span></li><li><b>BI methodology owner</b><span>Own the published scope and snapshot cut time; version any deliberate change.</span></li><li><b>Operations UAT</b><span>Confirm exclusion, replay, missing evidence, and cutoff boundary cases before signoff.</span></li></ol></section>
 <footer><b>Retail Metric Contract Gate</b><span>Fictional stores and events. No employer or customer data.<br>Illustrative release controls, not a claim of operational impact.</span><a href="#methodology">Release controls ↑</a></footer>
 </main>
-<script src="snapshot.js"></script><script src="app.js"></script></body></html>
+<script src="snapshot.js"></script><script src="app.js?v=score-scope"></script></body></html>

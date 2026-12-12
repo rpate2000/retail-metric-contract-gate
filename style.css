@@ -12,3 +12,5 @@
 .release-panel .board{min-width:0;margin:0;border:0;padding:clamp(.75rem,2.5vw,2rem);background:#edf4e8}
 .release-panel .board h2{font:800 clamp(1.25rem,2.8vw,2.25rem)/1.08 var(--mono);letter-spacing:-.08em}
 @media(max-width:815px){.release-panel{grid-template-columns:minmax(0,1fr)}.release-panel .hero{display:block}.release-panel .manifest{display:none}.release-panel .hero .jump{margin-top:.3rem}}
+
+.case-knobs{border:1px solid var(--edge);padding:.65rem .8rem;margin:.65rem 0 1rem;min-width:0}.case-knobs legend{font-weight:800}.knob-row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:end}.knob-row label{display:grid;gap:.25rem;font-size:.78rem;font-weight:700}.knob-row select,.knob-row input,.knob-row button{background:#fff;color:var(--ink);border:1px solid #677e69;padding:.35rem .45rem;font:inherit;max-width:100%}.knob-row input{width:7rem}#materiality{margin:.5rem 0 0;font-size:.83rem}
