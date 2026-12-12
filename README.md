@@ -4,6 +4,15 @@
 
 [Open the interactive release review](https://rpate2000.github.io/retail-metric-contract-gate/)
 
+
+## Technical skills demonstrated
+
+| Skill | Working evidence |
+| --- | --- |
+| Business analysis, KPI design and UAT | [Metric contract](#metric-contract) and [nine regression tests](test_build.py) |
+| SQL data governance and time cutoffs | [Order-grain analytics and synthetic generator](build.py) |
+| Release evidence design | [Interactive release review](index.html) and [order evidence](app.js) |
+
 ## Executive finding
 
 The approved point-in-time on-time pickup rate is **77.01%** (97,389 / 126,456 eligible orders). The proposed build returns **81.80%** (282,106 / 344,863 counted units), an apparent gain of **4.79 percentage points**. The proposed measure no longer counts the same population, atomic unit, or information available at the cutoff. **Block the release.**
